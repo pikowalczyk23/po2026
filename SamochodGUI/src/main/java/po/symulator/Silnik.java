@@ -16,6 +16,12 @@ public class Silnik extends Komponent{
             System.out.println("Zgaszono silnik");
         }
     }
+    public int getObroty() {
+        return obroty;
+    }
+    public int getMaxObroty(){
+        return maxObroty;
+    }
     public Silnik(int obroty, int maxObroty){
         this.obroty=obroty;
         this.maxObroty=maxObroty;

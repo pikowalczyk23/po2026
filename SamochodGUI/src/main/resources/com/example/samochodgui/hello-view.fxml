@@ -12,6 +12,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ComboBox?>
 
 <BorderPane prefHeight="650.0" prefWidth="900.0"
 fx:controller="com.example.samochodgui.HelloController"
@@ -63,7 +64,9 @@ xmlns:fx="http://javafx.com/fxml">
 
 
 
-                <!-- 2. Sekcja Skrzynia biegów -->
+
+
+                <!-- Skrzynia biegów -->
                 <TitledPane animated="false" text="Skrzynia biegów">
                     <content>
                         <VBox spacing="8.0">
@@ -101,7 +104,7 @@ xmlns:fx="http://javafx.com/fxml">
                     </content>
                 </TitledPane>
 
-                <!-- 3. Sekcja Silnik -->
+                <!-- Silnik -->
                 <TitledPane animated="false" text="Silnik">
                     <content>
                         <VBox spacing="8.0">
@@ -139,7 +142,7 @@ xmlns:fx="http://javafx.com/fxml">
                     </content>
                 </TitledPane>
 
-                <!-- 4. Sekcja Sprzęgło -->
+                <!-- Sekcja Sprzęgło -->
                 <TitledPane animated="false" text="Sprzęgło">
                     <content>
                         <VBox spacing="8.0">
@@ -181,5 +184,21 @@ xmlns:fx="http://javafx.com/fxml">
     </left>
     <center>
         <Pane fx:id="mapaPane" style="-fx-background-color: #e8f5e9;" BorderPane.alignment="CENTER" />
+            <VBox BorderPane.alignment="CENTER">
+                <children>
+                    <HBox alignment="CENTER_RIGHT" spacing="8.0">
+                        <padding>
+                            <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+                        </padding>
+                        <children>
+                            <Label text="Samochód:" />
+                            <ComboBox fx:id="carComboBox" prefWidth="200.0" onAction="#onCarSelect" />
+                            <Button fx:id="dodajNowyButton" mnemonicParsing="false" onAction="#onDodajNowyClick" text="Dodaj nowy" />
+                            <Button fx:id="usunButton" mnemonicParsing="false" onAction="#onUsunClick" text="Usuń" />
+                        </children>
+                    </HBox>
+                    <Pane fx:id="mapaPane" style="-fx-background-color: #e8f5e9;" VBox.vgrow="ALWAYS" />
+                </children>
+            </VBox>
     </center>
 </BorderPane>

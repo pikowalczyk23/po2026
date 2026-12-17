@@ -26,4 +26,11 @@ public class SkrzyniaBiegow extends Komponent {
         this.aktualnyBieg=aktualnyBieg;
         this.iloscBiegow=iloscBiegow;
     }
+
+    public int getAktualnyBieg() {
+        return aktualnyBieg;
+    }
+    public int getIloscBiegow(){
+        return iloscBiegow;
+    }
 }

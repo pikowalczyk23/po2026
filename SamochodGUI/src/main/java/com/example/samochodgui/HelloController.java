@@ -1,5 +1,7 @@
 package com.example.samochodgui;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
@@ -8,8 +10,10 @@ import po.symulator.Samochod;
 import po.symulator.Silnik;
 import po.symulator.SkrzyniaBiegow;
 import po.symulator.Sprzeglo;
+import po.symulator.SamochodListener;
+import javafx.scene.control.ComboBox;
 
-public class HelloController {
+public class HelloController implements SamochodListener{
     @FXML private TextField modelTextField;
     @FXML private TextField nrRejestracyjnyTextField;
     @FXML private TextField wagaSamochoduTextField;
@@ -31,6 +35,15 @@ public class HelloController {
     @FXML private TextField sprzegloStanTextField;
 
     @FXML private Pane mapaPane;
+    @FXML private ComboBox<Samochod> carComboBox;
+
+    private ObservableList<Samochod> samochody =
+            FXCollections.observableArrayList();
+
+    @Override
+    public void update(){
+        refresh();
+    }
 
     private Samochod samochod;
     private Silnik silnik;
@@ -38,93 +51,119 @@ public class HelloController {
     private Sprzeglo sprzeglo;
     private Pozycja pozycja;
 
-    private boolean stanSprzeglaGui = false;
-    private int biegGui = 1;
-    private int obrotyGui = 0;
+    private boolean stanSprzegla = false;
+    private int bieg = 1;
+    private int obroty = 0;
 
     @FXML
     public void initialize() {
-        silnik = new Silnik(0, 5500);
-        skrzynia = new SkrzyniaBiegow(1, 6);
-        sprzeglo = new Sprzeglo();
-        pozycja = new Pozycja();
-        samochod = new Samochod("KR69420", silnik, skrzynia);
+        samochody.add(new Samochod("WE 1357A", "Ford", "Focus", new Silnik(0, 6000), new SkrzyniaBiegow(1, 6)));
+        samochody.add(new Samochod("KR 5654B", "Toyota", "Corolla", new Silnik(0, 6000), new SkrzyniaBiegow(1, 6)));
+        samochody.add(new Samochod("SK 8766D", "Suzuki", "Swift", new Silnik(0, 6500), new SkrzyniaBiegow(1, 5)));
+        carComboBox.setItems(samochody);
+        carComboBox.getSelectionModel().selectFirst();
+        samochod = carComboBox.getSelectionModel().getSelectedItem();
 
-        biegGui = 1;
-        obrotyGui = 0;
-        stanSprzeglaGui = false;
+        //silnik = new Silnik(0, 5500);
+        //skrzynia = new SkrzyniaBiegow(1, 6);
+        //sprzeglo = new Sprzeglo();
+        //pozycja = new Pozycja();
+        //samochod = new Samochod("KR11111", "Toyota", "Camry", silnik, skrzynia);
+
+        samochod.addListener(this);
+
+
+        bieg = 1;
+        obroty = 0;
+        stanSprzegla = false;
         refresh();
     }
 
     private void refresh() {
-        nrRejestracyjnyTextField.setText("KR69420");
-        modelTextField.setText(skrzynia.getModel() != null ? skrzynia.getModel() : "");
-        obrotyTextField.setText(String.valueOf(obrotyGui));
-        biegTextField.setText(String.valueOf(biegGui));
-        sprzegloStanTextField.setText(stanSprzeglaGui ? "Wciśnięte" : "Zwolnione");
+
+        //speedTextField.setText(String.valueOf(samochod.getPredkosc()));
+
+        biegTextField.setText(String.valueOf(samochod.getSkrzynia().getAktualnyBieg()));
+
+        obrotyTextField.setText(String.valueOf(samochod.getSilnik().getObroty()));
     }
+
+
 
     @FXML
     protected void onWlaczButtonClick() {
         samochod.uruchomSamochod();
-        if (obrotyGui == 0) {
-            obrotyGui = 800;
-        }
         refresh();
     }
 
     @FXML
     protected void onWylaczButtonClick() {
         samochod.wylaczSamochod();
-        obrotyGui = 0;
+        obroty = 0;
         refresh();
     }
 
     @FXML
     protected void onZwiekszBiegClick() {
-        skrzynia.zwiekszBieg(stanSprzeglaGui);
-        if (stanSprzeglaGui && biegGui < 6) {
-            biegGui++;
-        }
+        skrzynia.zwiekszBieg(stanSprzegla);
         refresh();
     }
 
     @FXML
     protected void onZmniejszBiegClick() {
         skrzynia.zmniejszBieg();
-        if (biegGui > 1) {
-            biegGui--;
-        }
         refresh();
     }
 
     @FXML
     protected void onZwiekszObrotyClick() {
-        if (obrotyGui > 0 && obrotyGui + 500 <= 5500) {
-            obrotyGui += 500;
-        }
         refresh();
     }
 
     @FXML
     protected void onZmniejszObrotyClick() {
-        if (obrotyGui - 500 >= 800) {
-            obrotyGui -= 500;
-        }
         refresh();
     }
 
     @FXML
     protected void onWcisnijSprzegloClick() {
-        sprzeglo.wcisnijSprzeglo();
-        stanSprzeglaGui = true;
         refresh();
     }
 
     @FXML
     protected void onZwolnijSprzegloClick() {
         sprzeglo.zwolnijSprzeglo();
-        stanSprzeglaGui = false;
         refresh();
+    }
+    @FXML
+    protected void onCarSelect() {
+        samochod = carComboBox.getSelectionModel().getSelectedItem();
+        if (samochod != null) {
+            samochod.addListener(this);
+        }
+        refresh();
+    }
+
+    @FXML
+    protected void onDodajNowyClick() {
+        Samochod nowy = new Samochod(
+                "KR 000" + (samochody.size() + 1),
+                "Fiat",
+                "Tipo",
+                new Silnik(0, 5500),
+                new SkrzyniaBiegow(1, 6)
+        );
+        samochody.add(nowy);
+        carComboBox.getSelectionModel().select(nowy);
+        onCarSelect();
+    }
+
+    @FXML
+    protected void onUsunClick() {
+        Samochod wybrany = carComboBox.getSelectionModel().getSelectedItem();
+        if (wybrany != null) {
+            samochody.remove(wybrany);
+            onCarSelect();
+        }
     }
 }
