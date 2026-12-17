@@ -13,14 +13,17 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="650.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.samochodgui.HelloController">
+<BorderPane prefHeight="650.0" prefWidth="900.0"
+fx:controller="com.example.samochodgui.HelloController"
+xmlns="http://javafx.com/javafx"
+xmlns:fx="http://javafx.com/fxml">
     <left>
         <VBox prefWidth="320.0" spacing="8.0" BorderPane.alignment="CENTER">
             <padding>
                 <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
             </padding>
             <children>
-                <!-- 1. Sekcja Samochód -->
+                <!-- Samochod -->
                 <TitledPane animated="false" text="Samochód">
                     <content>
                         <VBox spacing="8.0">
